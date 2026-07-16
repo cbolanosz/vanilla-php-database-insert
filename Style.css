@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #d6e4ff 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, #ffe0e9 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, #e0f7f4 0%, transparent 45%),
+    #f2f3f7;
+  background-attachment: fixed;
+}
+
+.card {
+  width: min(90vw, 380px);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    0 20px 40px rgba(31, 38, 135, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.card h1 {
+  color: #1c1c1e;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card input {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1rem;
+  color: #1c1c1e;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  outline: none;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card input::placeholder {
+  color: rgba(60, 60, 67, 0.5);
+}
+
+.card input:focus {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+}
+
+.card button {
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #0a84ff;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.card button:hover {
+  background: #0074e0;
+}
+
+.card button:active {
+  transform: scale(0.97);
+}
+
+.card.success {
+  align-items: center;
+  text-align: center;
+}
+
+.check {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(48, 209, 88, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.check svg {
+  width: 34px;
+  height: 34px;
+  stroke: #30d158;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.5s 0.2s ease-out forwards;
+}
+
+.card p.subtitle {
+  color: rgba(60, 60, 67, 0.6);
+  font-size: 0.95rem;
+}
+
+.card a.back {
+  color: #0a84ff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.card a.back:hover {
+  text-decoration: underline;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
