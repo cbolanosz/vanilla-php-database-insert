@@ -1,6 +1,6 @@
 <?php
 
-class MySQLUsarioRepository implements UsuarioRepositoryInterface {
+class MySQLUsuarioRepository implements UsuarioRepositoryInterface {
     public function __construct(private PDO $pdo) {}
 
     public function guardar(Usuario $usuario): void {

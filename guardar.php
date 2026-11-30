@@ -2,10 +2,10 @@
 require 'config/Database.php';       // define $pdo
 require 'models/Usuario.php';
 require 'repositories/UsuarioRepositoryInterface.php';
-require 'repositories/MySQLUsarioRepository.php';
+require 'repositories/MySQLUsuarioRepository.php';
 require 'services/UsuarioService.php';
 
-$repo = new MySQLUsarioRepository($pdo);
+$repo = new MySQLUsuarioRepository($pdo);
 $service = new UsuarioService($repo);
 $service->registrar($_POST['nombre']);
 
